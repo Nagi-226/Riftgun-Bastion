@@ -1,0 +1,102 @@
+[gd_scene load_steps=8 format=3 uid="uid://riftgun_main_greybox"]
+
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DebugHUD.tscn" id="2_debug_hud"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(1800, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(80, 900)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform_wide"]
+size = Vector2(360, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform_small"]
+size = Vector2(220, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_one_way"]
+size = Vector2(280, 24)
+
+[node name="Main" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(180, 720)
+
+[node name="DebugHUD" parent="." instance=ExtResource("2_debug_hud")]
+
+[node name="GreyboxRoom" type="Node2D" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="GreyboxRoom"]
+position = Vector2(768, 832)
+
+[node name="FloorCollision" type="CollisionShape2D" parent="GreyboxRoom/Floor"]
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="FloorVisual" type="Polygon2D" parent="GreyboxRoom/Floor"]
+color = Color(0.17, 0.2, 0.24, 1)
+polygon = PackedVector2Array(-900, -40, 900, -40, 900, 40, -900, 40)
+
+[node name="LeftWall" type="StaticBody2D" parent="GreyboxRoom"]
+position = Vector2(-40, 432)
+
+[node name="LeftWallCollision" type="CollisionShape2D" parent="GreyboxRoom/LeftWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="StaticBody2D" parent="GreyboxRoom"]
+position = Vector2(1576, 432)
+
+[node name="RightWallCollision" type="CollisionShape2D" parent="GreyboxRoom/RightWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="PlatformA" type="StaticBody2D" parent="GreyboxRoom"]
+position = Vector2(520, 650)
+
+[node name="PlatformACollision" type="CollisionShape2D" parent="GreyboxRoom/PlatformA"]
+shape = SubResource("RectangleShape2D_platform_wide")
+
+[node name="PlatformAVisual" type="Polygon2D" parent="GreyboxRoom/PlatformA"]
+color = Color(0.34, 0.27, 0.18, 1)
+polygon = PackedVector2Array(-180, -16, 180, -16, 180, 16, -180, 16)
+
+[node name="PlatformB" type="StaticBody2D" parent="GreyboxRoom"]
+position = Vector2(960, 520)
+
+[node name="PlatformBCollision" type="CollisionShape2D" parent="GreyboxRoom/PlatformB"]
+shape = SubResource("RectangleShape2D_platform_wide")
+
+[node name="PlatformBVisual" type="Polygon2D" parent="GreyboxRoom/PlatformB"]
+color = Color(0.34, 0.27, 0.18, 1)
+polygon = PackedVector2Array(-180, -16, 180, -16, 180, 16, -180, 16)
+
+[node name="PlatformC" type="StaticBody2D" parent="GreyboxRoom"]
+position = Vector2(1260, 380)
+
+[node name="PlatformCCollision" type="CollisionShape2D" parent="GreyboxRoom/PlatformC"]
+shape = SubResource("RectangleShape2D_platform_small")
+
+[node name="PlatformCVisual" type="Polygon2D" parent="GreyboxRoom/PlatformC"]
+color = Color(0.34, 0.27, 0.18, 1)
+polygon = PackedVector2Array(-110, -16, 110, -16, 110, 16, -110, 16)
+
+[node name="OneWayPlatform" type="StaticBody2D" parent="GreyboxRoom"]
+collision_layer = 2
+collision_mask = 0
+position = Vector2(260, 520)
+
+[node name="OneWayCollision" type="CollisionShape2D" parent="GreyboxRoom/OneWayPlatform"]
+shape = SubResource("RectangleShape2D_one_way")
+one_way_collision = true
+
+[node name="OneWayVisual" type="Polygon2D" parent="GreyboxRoom/OneWayPlatform"]
+color = Color(0.16, 0.5, 0.36, 1)
+polygon = PackedVector2Array(-140, -12, 140, -12, 140, 12, -140, 12)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Instructions" type="Label" parent="CanvasLayer"]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 980.0
+offset_bottom = 132.0
+text = "v0.0.4 Greybox: A/D or Arrows move, Space/W/Up jump, Shift dash, J or Left Mouse fires Pulse Pistol. Hold S/Down + jump to drop through green one-way platforms."

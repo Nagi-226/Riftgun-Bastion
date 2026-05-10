@@ -1,0 +1,201 @@
+# Cross-System Entity Registry — Riftgun Bastion
+#
+# Purpose: Single source of truth for shared entities, items, formulas,
+# and constants across all GDDs. Prevents contradicting values between
+# combat-and-movement.md, vertical-slice-level.md, and future system GDDs.
+#
+# Usage:
+#   - Reference values here instead of repeating in GDDs.
+#   - Update when tuning changes are confirmed.
+#   - Run /consistency-check to scan for conflicts.
+#
+# Schema:
+#   entity_id: { display_name, type, [category], [description], values: {...} }
+
+version: "0.0.1"
+last_updated: "2026-05-10"
+
+# =============================================================================
+# Player
+# =============================================================================
+player:
+  display_name: "Exiled Gunner"
+  description: "Agile gunslinger with unstable rift weapons."
+  movement:
+    run_speed: 0              # TBD — data-driven, see game/data/player/movement.tres
+    acceleration: 0
+    friction: 0
+    jump_velocity: 0
+    double_jump_velocity: 0
+    coyote_time_frames: 0
+    jump_buffer_frames: 0
+    dash_speed: 0
+    dash_duration_sec: 0
+    dash_cooldown_sec: 0
+    dash_iframe_duration_sec: 0
+  health:
+    max_hp: 0
+    iframe_duration_sec: 0
+
+# =============================================================================
+# Weapons
+# =============================================================================
+weapons:
+  pulse_pistol:
+    display_name: "Pulse Pistol"
+    role: "Default precision weapon — medium-long range."
+    fire_mode: semi_auto
+    damage: 0
+    fire_rate: 0
+    projectile_speed: 0
+    spread_deg: 0
+    recoil: 0
+    ammo_per_shot: 0
+    max_ammo: 0
+    posture_damage: 0
+  scatter_breach:
+    display_name: "Scatter Breach"
+    role: "Close-range burst shotgun — high posture damage."
+    fire_mode: single_shot
+    damage_per_pellet: 0
+    pellet_count: 0
+    spread_cone_deg: 0
+    fire_rate: 0
+    reload_duration_sec: 0
+    max_ammo: 0
+    posture_damage_per_pellet: 0
+
+# =============================================================================
+# Enemies
+# =============================================================================
+enemies:
+  rift_crawler:
+    display_name: "Rift Crawler"
+    role: "Melee pressure — low, fast, clawed."
+    health: 0
+    posture_max: 0
+    posture_recovery_sec: 0
+    move_speed: 0
+    lunge_damage: 0
+    lunge_cooldown_sec: 0
+    lunge_telegraph_sec: 0
+    break_duration_sec: 0
+  rust_rifle_guard:
+    display_name: "Rust Rifle Guard"
+    role: "Lane control — upright, angular, weapon-forward."
+    health: 0
+    posture_max: 0
+    posture_recovery_sec: 0
+    move_speed: 0
+    aim_duration_sec: 0
+    shot_damage: 0
+    shot_cooldown_sec: 0
+    break_duration_sec: 0
+  flying_leech:
+    display_name: "Flying Leech"
+    role: "Aerial harassment — small, hovering, organic."
+    health: 0
+    posture_max: 0
+    posture_recovery_sec: 0
+    hover_speed: 0
+    dive_damage: 0
+    dive_cooldown_sec: 0
+    retreat_duration_sec: 0
+    break_duration_sec: 0
+
+# =============================================================================
+# Bosses
+# =============================================================================
+bosses:
+  spore_warden:
+    display_name: "Spore Warden"
+    role: "First gatekeeper — bulky jailer, fungal shoulders, heavy arm."
+    phase_1:
+      health: 0
+      posture_max: 0
+      spore_burst_projectiles: 0
+      spore_burst_cooldown_sec: 0
+      slam_damage: 0
+      slam_cooldown_sec: 0
+      slam_telegraph_sec: 0
+    phase_2:
+      health_threshold_pct: 50
+      cooldown_multiplier: 0
+      crawler_summon_count: 2
+      crawler_summon_cooldown_sec: 0
+
+# =============================================================================
+# Pickups / Economy
+# =============================================================================
+pickups:
+  ammo_pickup:
+    display_name: "Ammo Pack"
+    restore_pct: 0
+  rift_cell:
+    display_name: "Rift Cell"
+    min_drop: 0
+    max_drop: 0
+    boss_drop: 0
+  temporary_upgrade:
+    display_name: "Temporary Upgrade"
+    options_per_elite_room: 3
+
+# =============================================================================
+# Rooms — Outer Cell Block
+# =============================================================================
+rooms:
+  outer_cell_block:
+    display_name: "Outer Cell Block"
+    theme: "Biomechanical prison — rusted metal, amber lights, surgical green."
+    total_rooms: 8
+    rooms:
+      - id: R01
+        name: "Entry"
+        purpose: "Teach movement"
+        enemies: []
+      - id: R02
+        name: "First Fight"
+        purpose: "Teach shooting"
+        enemies: [rift_crawler: 2]
+      - id: R03
+        name: "Rifle Lane"
+        purpose: "Teach cover/timing"
+        enemies: [rust_rifle_guard: 1, rift_crawler: 1]
+      - id: R04
+        name: "Vertical Room"
+        purpose: "Teach air control"
+        enemies: [flying_leech: 2]
+      - id: R05
+        name: "Choice Split"
+        purpose: "Risk/reward branch"
+        enemies: []
+        exits: [safe_route, elite_room]
+      - id: R06
+        name: "Elite Room"
+        purpose: "Reward pressure"
+        enemies: [rift_crawler: 2, rust_rifle_guard: 1, flying_leech: 1]
+        reward: temporary_upgrade
+      - id: R07
+        name: "Rest Gate"
+        purpose: "Pre-boss pacing"
+        enemies: []
+        features: [checkpoint, ammo_pickup]
+      - id: R08
+        name: "Boss Room"
+        purpose: "Gatekeeper"
+        enemies: [spore_warden: 1]
+
+# =============================================================================
+# Meta Progression (Alpha)
+# =============================================================================
+meta:
+  rift_cell_currency:
+    display_name: "Rift Cells"
+    description: "Permanent currency earned during runs."
+  weapon_blueprints:
+    description: "Unlock tree for additional weapons."
+  passive_modules:
+    description: "Equippable passive buffs."
+    max_slots: 0
+  starting_modifiers:
+    description: "Pre-run loadout customization."

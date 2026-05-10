@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3 uid="uid://riftgun_player_greybox"]
+
+[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_controller"]
+[ext_resource type="Script" path="res://scripts/combat/weapon_controller.gd" id="2_weapon"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sensor"]
+size = Vector2(28, 6)
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+script = ExtResource("1_controller")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -32)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="FloorSensor" type="Area2D" parent="."]
+position = Vector2(0, 2)
+
+[node name="FloorSensorShape" type="CollisionShape2D" parent="FloorSensor"]
+shape = SubResource("RectangleShape2D_sensor")
+
+[node name="Visual" type="Polygon2D" parent="."]
+position = Vector2(0, -32)
+color = Color(0.1, 0.86, 1, 1)
+polygon = PackedVector2Array(-16, -32, 14, -26, 18, 0, 10, 32, -14, 28, -18, 0)
+
+[node name="WeaponController" type="Node2D" parent="." groups=["weapon_controller"]]
+script = ExtResource("2_weapon")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(160, -120)
+enabled = true
+limit_left = 0
+limit_top = 0
+limit_right = 1536
+limit_bottom = 864
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0

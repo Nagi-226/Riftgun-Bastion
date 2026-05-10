@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+weapon_id = &"pulse_pistol"
+display_name = "Pulse Pistol"
+damage = 12.0
+posture_damage = 8.0
+fire_interval = 0.18
+projectile_speed = 980.0
+projectile_lifetime = 1.4
+max_ammo = 24
+ammo_per_shot = 1
+muzzle_offset = Vector2(28, -34)
