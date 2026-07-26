@@ -13,7 +13,60 @@
 #   entity_id: { display_name, type, [category], [description], values: {...} }
 
 version: "0.0.1"
-last_updated: "2026-05-10"
+last_updated: "2026-05-10"        # ← 全表基线日期,**未刷新**(见下方 DRIFT NOTICE)
+partial_updates:
+  posture_system: "2026-07-26"    # 仅该段为最新且已裁定
+
+# =============================================================================
+# ⚠️ DRIFT NOTICE — 2026-07-26 (Claude Code)
+# =============================================================================
+# 本表大部分数值仍为占位 `0`,而 game/data/**/*.tres 已携带真实运行值
+# (如 pulse_pistol damage=12 / posture_damage=8, test_dummy max_hp=36)。
+# 全表回填归 Kimi (Data Steward, MASTER-PLAN §2),建议随 v0.0.13 GameState 派单执行。
+# 在回填完成前:运行时调参**以 .tres 为准**,本表仅 posture_system 段为已裁定的设计事实源。
+# =============================================================================
+
+# =============================================================================
+# Posture / Break-State System — SYS-013 设计裁定 (2026-07-26)
+# =============================================================================
+# 事实源等级:**规则为已裁定设计事实源**,数值为 greybox 起始值(可在 .tres 调)。
+# 依据:design/gdd/combat-and-movement.md「Break-State System」+ 项目负责人 2026-07-26 裁定。
+posture_system:
+  description: "敌人专属的第二条耐力条。归零 = 破防,可被处决。玩家无 posture。"
+
+  # --- 规则(裁定,改动需经架构师) ---
+  rules:
+    direction: deplete_to_zero      # 从 posture_max 递减到 0 触发破防(非 Sekiro 式累加到满)
+    applies_to: enemies_only        # GDD:"Enemies have health and posture"
+    health_coupling: none           # Posture 与 Health 正交,无代码依赖;同一次命中分别作用于两者
+    on_break: "进入 broken 态,持续 break_duration_sec;组件只发信号,不改敌人移动(由 EnemyBrain 消费)"
+    on_break_exit: partial_refill   # ← 项目负责人裁定:部分回复,可滚雪球
+    on_break_exit_detail: >
+      破防计时结束时,current_posture 回到 break_exit_refill_ratio × posture_max
+      (不是回满)。第二次破防所需伤害更少 → 奖励持续压制,贴合支柱
+      「Every hit matters」与近身处决的进攻节奏。
+      雪球自限:停火后常规 regen 会把架势补回 max,不会永久劣化。
+      Boss 防连破锁死靠**单独调高该实体的 ratio**(数据层解决,不加代码分支)。
+    regen: "距上次架势伤害超过 regen_delay_sec 后,以 regen_rate_per_sec 回复至 posture_max"
+    damage_source: "WeaponData.posture_damage,经 Projectile.configure() 传入"
+
+  # --- greybox 起始值(自由调参,不需架构师批准) ---
+  defaults:
+    break_duration_sec: 2.0         # GDD:"short timer before recovery";需容得下玩家近身处决(v0.0.07)
+    break_exit_refill_ratio: 0.6
+    regen_delay_sec: 1.5
+    regen_rate_per_sec: 6.0
+
+  # --- v0.0.06 灰盒测试夹具(临时,v0.0.09 起被真实敌人取代) ---
+  test_fixtures:
+    test_dummy:                     # 复用 v0.0.05 假人;演示「破防先于死亡」
+      max_hp: 36
+      posture_max: 16               # pulse 8/发 → 第2发破防,第3发击杀
+      note: "HP 不动,保 v0.0.05 测试不回归"
+    posture_dummy:                  # 新增耐打假人;演示 破防→恢复→雪球
+      max_hp: 240
+      posture_max: 24               # 首破 3 发 → 回到 14.4 → 二破 2 发(雪球可观测)
+      note: "HP 高到不会在观察破防循环时死掉"
 
 # =============================================================================
 # Player

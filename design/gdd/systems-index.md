@@ -31,8 +31,8 @@ Decompose the game concept into discrete systems with dependency ordering, prior
 |----|--------|----------|----------|--------|------------|--------------|
 | SYS-010 | Weapon Controller | Gameplay | Vertical Slice | Designed | combat-and-movement.md | SYS-001, SYS-002 |
 | SYS-011 | Projectile System | Gameplay | Vertical Slice | Planned | combat-and-movement.md | SYS-010 |
-| SYS-012 | Health Component | Gameplay | Vertical Slice | Planned | combat-and-movement.md | None |
-| SYS-013 | Posture Component | Gameplay | Vertical Slice | Designed | combat-and-movement.md | SYS-012 |
+| SYS-012 | Health Component | Gameplay | Vertical Slice | **Implemented** | combat-and-movement.md | None |
+| SYS-013 | Posture Component | Gameplay | Vertical Slice | Designed | combat-and-movement.md + entities.yaml `posture_system` | None (设计排序上跟随 012,**代码正交无依赖**) |
 | SYS-014 | Execution System | Gameplay | Vertical Slice | Designed | combat-and-movement.md | SYS-013 |
 | SYS-015 | Melee Interrupt | Gameplay | Vertical Slice | Designed | combat-and-movement.md | SYS-002, SYS-013 |
 
@@ -124,10 +124,22 @@ Layer 1 (Foundation): SYS-001, SYS-002, SYS-003, SYS-004, SYS-005
 
 ## Progress Tracker
 
-| Milestone | Systems Required | Designed | Implemented | Verified |
-|-----------|-----------------|----------|-------------|----------|
-| v0.0.2 Greybox Move | SYS-001, SYS-002, SYS-004 | 2 | 0 | 0 |
-| v0.0.4 Shooting | +SYS-003, SYS-010, SYS-011 | 0 | 0 | 0 |
-| v0.0.5 Combat | +SYS-012, SYS-013, SYS-014, SYS-015 | 0 | 0 | 0 |
-| v0.1.0 Vertical Slice | +SYS-020-SYS-035 | 0 | 0 | 0 |
-| v1.0.0 Release | +SYS-040-SYS-058 | 0 | 0 | 0 |
+> 更新 2026-07-26。旧「v0.0.5 Combat」单行已作废 —— MASTER-PLAN §4 把战斗核心拆为
+> Phase A 四个小版本（v0.0.05–08）。**Verified 只计有 runtime 证据的**：
+> `gate-v0.0.4.md` 为静态分析（无 runtime），其覆盖的系统由 v0.0.05 的 runtime 冒烟
+> 与回归测试补证，故计入 Verified。
+
+| 版本 | Systems | Designed | Implemented | Verified | 证据 |
+|------|---------|:--------:|:-----------:|:--------:|------|
+| v0.0.2 Greybox Move | SYS-001, SYS-002, SYS-004 | 3 | 3 | 3 | `gate-v0.0.2.md` + `v005` 移动回归段 |
+| v0.0.3 Dash + Platforms | SYS-001 扩展 | 1 | 1 | 1 | `gate-v0.0.4.md` + `v005` 冲刺/下穿回归段 |
+| v0.0.4 Shooting | SYS-003, SYS-010, SYS-011 | 3 | 3 | 3 | `gate-v0.0.4.md`（静态）+ v0.0.05 runtime 补证 |
+| **v0.0.05 Health** | **SYS-012** | 1 | **1** | **1** | `gate-v0.0.05.md`，`v005_health_damage_test.gd` PASS |
+| v0.0.06 Posture | SYS-013 | 1 | 0 | 0 | 契约已定稿：`handoffs/phase-a-v0.0.06-08.md` |
+| v0.0.07 Execution | SYS-014, SYS-015 | 2 | 0 | 0 | 预发交接单 |
+| v0.0.08 Weapon 2 | SYS-010/011 扩展 | — | 0 | 0 | 预发交接单 → **架构师 Gate #1** |
+| v0.1.0 Vertical Slice | +SYS-020–SYS-035 | 12 | 0 | 0 | Phase B–H |
+| v1.0.0 Release | +SYS-040–SYS-058 | 0 | 0 | 0 | — |
+
+**Phase A 累计**：SYS-012 已实现验证；SYS-013/014/015 设计完成待实现。
+**未覆盖项**：真人手感 playtest 至今 0 次，已列为 v0.0.08 的 Gate #1 前置强制项。
