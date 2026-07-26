@@ -1,7 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://riftgun_player_greybox"]
+[gd_scene load_steps=9 format=3 uid="uid://riftgun_player_greybox"]
 
 [ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_controller"]
 [ext_resource type="Script" path="res://scripts/combat/weapon_controller.gd" id="2_weapon"]
+[ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="3_health_component"]
+[ext_resource type="Resource" path="res://data/player/health.tres" id="4_health_data"]
+[ext_resource type="Script" path="res://scripts/combat/player_combat_controller.gd" id="5_combat_controller"]
+[ext_resource type="Resource" path="res://data/player/combat_actions.tres" id="6_combat_data"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(32, 64)
@@ -30,8 +34,16 @@ position = Vector2(0, -32)
 color = Color(0.1, 0.86, 1, 1)
 polygon = PackedVector2Array(-16, -32, 14, -26, 18, 0, 10, 32, -14, 28, -18, 0)
 
-[node name="WeaponController" type="Node2D" parent="." groups=["weapon_controller"]]
+[node name="WeaponController" type="Node2D" parent="." groups=["weapon_controller"] unique_name_in_owner=true]
 script = ExtResource("2_weapon")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("3_health_component")
+health_data = ExtResource("4_health_data")
+
+[node name="PlayerCombatController" type="Node" parent="."]
+script = ExtResource("5_combat_controller")
+combat_data = ExtResource("6_combat_data")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(160, -120)

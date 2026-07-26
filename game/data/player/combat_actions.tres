@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PlayerCombatData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/player_combat_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+execution_range = 96.0
+execution_ammo_reward = 6
+melee_range = 72.0
+melee_posture_damage = 24.0
+melee_health_damage = 0.0

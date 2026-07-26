@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/debug/debug_damage_area.gd" id="1_damage"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_damage"]
+size = Vector2(120, 96)
+
+[node name="DebugDamageArea" type="Area2D"]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_damage")
+damage = 10.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -48)
+shape = SubResource("RectangleShape2D_damage")
+
+[node name="Visual" type="Polygon2D" parent="."]
+position = Vector2(0, -48)
+color = Color(0.86, 0.18, 0.28, 0.35)
+polygon = PackedVector2Array(-60, -48, 60, -48, 60, 48, -60, 48)
+
+[node name="DebugLabel" type="Label" parent="."]
+offset_left = -76.0
+offset_top = -126.0
+offset_right = 76.0
+offset_bottom = -102.0
+text = "TEMP DEBUG DAMAGE"
+horizontal_alignment = 1

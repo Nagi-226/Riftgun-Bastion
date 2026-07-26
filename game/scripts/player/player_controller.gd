@@ -8,6 +8,9 @@ const DEFAULT_INPUTS := {
 	&"jump": [KEY_SPACE, KEY_W, KEY_UP],
 	&"dash": [KEY_SHIFT],
 	&"shoot": [MOUSE_BUTTON_LEFT, KEY_J],
+	&"execute": [KEY_E],
+	&"melee_interrupt": [KEY_F],
+	&"switch_weapon": [KEY_Q],
 }
 
 @export var movement_data: Resource = preload("res://data/player/movement.tres")
@@ -15,6 +18,7 @@ const DEFAULT_INPUTS := {
 @export var drop_through_duration: float = 0.18
 
 @onready var visual: Polygon2D = $Visual
+@onready var health_component: HealthComponent = $HealthComponent
 
 var facing_direction: float = 1.0
 var _coyote_remaining: float = 0.0
@@ -24,6 +28,7 @@ var _dash_cooldown_remaining: float = 0.0
 var _dash_iframe_remaining: float = 0.0
 var _drop_through_remaining: float = 0.0
 var _air_jumps_remaining: int = 0
+var _health_invulnerability_state: bool = false
 
 func _ready() -> void:
 	_ensure_default_input_actions()
@@ -37,6 +42,7 @@ func _physics_process(delta: float) -> void:
 	_capture_drop_through_input()
 	_capture_jump_input()
 	_capture_dash_input()
+	_sync_health_invulnerability()
 	if _dash_remaining > 0.0:
 		_apply_dash(delta)
 		move_and_slide()
@@ -126,6 +132,13 @@ func _consume_buffered_jump() -> void:
 
 func is_dash_invulnerable() -> bool:
 	return _dash_iframe_remaining > 0.0
+
+func _sync_health_invulnerability() -> void:
+	var dash_invulnerable := is_dash_invulnerable()
+	if dash_invulnerable == _health_invulnerability_state:
+		return
+	_health_invulnerability_state = dash_invulnerable
+	health_component.set_invulnerable(dash_invulnerable)
 
 func _update_debug_visual() -> void:
 	if visual == null:

@@ -1,8 +1,10 @@
-[gd_scene load_steps=9 format=3 uid="uid://riftgun_main_greybox"]
+[gd_scene load_steps=11 format=3 uid="uid://riftgun_main_greybox"]
 
 [ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/ui/DebugHUD.tscn" id="2_debug_hud"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/TestDummy.tscn" id="3_test_dummy"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/PostureDummy.tscn" id="4_posture_dummy"]
+[ext_resource type="PackedScene" path="res://scenes/debug/DebugDamageArea.tscn" id="5_debug_damage"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(1800, 80)
@@ -29,6 +31,12 @@ position = Vector2(180, 720)
 [node name="TestDummy" parent="." instance=ExtResource("3_test_dummy")]
 position = Vector2(900, 792)
 
+[node name="PostureDummy" parent="." instance=ExtResource("4_posture_dummy")]
+position = Vector2(1180, 792)
+
+[node name="DebugDamageArea" parent="." instance=ExtResource("5_debug_damage")]
+position = Vector2(560, 792)
+
 [node name="GreyboxRoom" type="Node2D" parent="."]
 
 [node name="Floor" type="StaticBody2D" parent="GreyboxRoom"]
@@ -54,7 +62,7 @@ position = Vector2(1576, 432)
 shape = SubResource("RectangleShape2D_wall")
 
 [node name="PlatformA" type="StaticBody2D" parent="GreyboxRoom"]
-position = Vector2(520, 650)
+position = Vector2(520, 700)
 
 [node name="PlatformACollision" type="CollisionShape2D" parent="GreyboxRoom/PlatformA"]
 shape = SubResource("RectangleShape2D_platform_wide")
@@ -64,7 +72,7 @@ color = Color(0.34, 0.27, 0.18, 1)
 polygon = PackedVector2Array(-180, -16, 180, -16, 180, 16, -180, 16)
 
 [node name="PlatformB" type="StaticBody2D" parent="GreyboxRoom"]
-position = Vector2(960, 520)
+position = Vector2(960, 590)
 
 [node name="PlatformBCollision" type="CollisionShape2D" parent="GreyboxRoom/PlatformB"]
 shape = SubResource("RectangleShape2D_platform_wide")
@@ -74,7 +82,7 @@ color = Color(0.34, 0.27, 0.18, 1)
 polygon = PackedVector2Array(-180, -16, 180, -16, 180, 16, -180, 16)
 
 [node name="PlatformC" type="StaticBody2D" parent="GreyboxRoom"]
-position = Vector2(1260, 380)
+position = Vector2(1260, 480)
 
 [node name="PlatformCCollision" type="CollisionShape2D" parent="GreyboxRoom/PlatformC"]
 shape = SubResource("RectangleShape2D_platform_small")
@@ -86,7 +94,7 @@ polygon = PackedVector2Array(-110, -16, 110, -16, 110, 16, -110, 16)
 [node name="OneWayPlatform" type="StaticBody2D" parent="GreyboxRoom"]
 collision_layer = 2
 collision_mask = 0
-position = Vector2(260, 520)
+position = Vector2(260, 700)
 
 [node name="OneWayCollision" type="CollisionShape2D" parent="GreyboxRoom/OneWayPlatform"]
 shape = SubResource("RectangleShape2D_one_way")
@@ -103,4 +111,4 @@ offset_left = 24.0
 offset_top = 24.0
 offset_right = 980.0
 offset_bottom = 132.0
-text = "v0.0.05 Greybox: Fire at the red test dummy to verify damage and death. A/D move, Space jump, Shift dash, J or Left Mouse fires. Hold S/Down + jump to drop through green platforms."
+text = "v0.0.08 Greybox: Q switches Pulse/Scatter; Scatter fires 5 pellets and reloads after 2 shots. Break an enemy, move close, press E to execute; F is the posture interrupt. Dash through the TEMP red damage zone to verify iframes. J or Left Mouse fires."

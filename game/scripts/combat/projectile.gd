@@ -7,7 +7,7 @@ var speed: float = 0.0
 var direction: Vector2 = Vector2.RIGHT
 var lifetime: float = 1.0
 
-func configure(weapon_data: Resource, travel_direction: Vector2) -> void:
+func configure(weapon_data: WeaponData, travel_direction: Vector2) -> void:
 	damage = weapon_data.damage
 	posture_damage = weapon_data.posture_damage
 	speed = weapon_data.projectile_speed
@@ -26,9 +26,12 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 
 func _on_body_entered(body: Node) -> void:
-	var health_component := body.get_node_or_null(^"HealthComponent") as HealthComponent
+	var health_component := CombatComponentFinder.find_health_component(body)
 	if health_component != null:
 		health_component.apply_damage(damage)
+	var posture_component := CombatComponentFinder.find_posture_component(body)
+	if posture_component != null:
+		posture_component.apply_posture_damage(posture_damage)
 	queue_free()
 
 func _on_area_entered(area: Area2D) -> void:

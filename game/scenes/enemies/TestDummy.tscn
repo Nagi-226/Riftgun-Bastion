@@ -1,13 +1,15 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/enemies/test_dummy.gd" id="1_dummy"]
 [ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="2_health_component"]
 [ext_resource type="Resource" path="res://data/enemies/test_dummy_health.tres" id="3_health_data"]
+[ext_resource type="Script" path="res://scripts/combat/posture_component.gd" id="4_posture_component"]
+[ext_resource type="Resource" path="res://data/enemies/test_dummy_posture.tres" id="5_posture_data"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dummy"]
 size = Vector2(48, 64)
 
-[node name="TestDummy" type="StaticBody2D"]
+[node name="TestDummy" type="StaticBody2D" groups=["enemy"]]
 collision_layer = 16
 collision_mask = 0
 script = ExtResource("1_dummy")
@@ -23,12 +25,16 @@ polygon = PackedVector2Array(-24, -32, 24, -32, 24, 32, -24, 32)
 
 [node name="DebugHP" type="Label" parent="."]
 offset_left = -58.0
-offset_top = -92.0
+offset_top = -112.0
 offset_right = 58.0
 offset_bottom = -68.0
-text = "DEBUG HP: 36 / 36"
+text = "DEBUG HP: 36 / 36\nDEBUG POSTURE: 16.0 / 16.0"
 horizontal_alignment = 1
 
 [node name="HealthComponent" type="Node" parent="."]
 script = ExtResource("2_health_component")
 health_data = ExtResource("3_health_data")
+
+[node name="PostureComponent" type="Node" parent="."]
+script = ExtResource("4_posture_component")
+posture_data = ExtResource("5_posture_data")
