@@ -25,7 +25,10 @@ func _physics_process(delta: float) -> void:
 	if lifetime <= 0.0:
 		queue_free()
 
-func _on_body_entered(_body: Node) -> void:
+func _on_body_entered(body: Node) -> void:
+	var health_component := body.get_node_or_null(^"HealthComponent") as HealthComponent
+	if health_component != null:
+		health_component.apply_damage(damage)
 	queue_free()
 
 func _on_area_entered(area: Area2D) -> void:

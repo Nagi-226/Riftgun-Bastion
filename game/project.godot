@@ -27,3 +27,12 @@ textures/canvas_textures/default_texture_filter=0
 [physics]
 
 common/physics_ticks_per_second=60
+
+[layer_names]
+
+2d_physics/layer_1="World / Solid"
+2d_physics/layer_2="OneWayPlatform"
+2d_physics/layer_3="Player"
+2d_physics/layer_4="PlayerProjectile"
+2d_physics/layer_5="Enemy"
+2d_physics/layer_6="EnemyProjectile"

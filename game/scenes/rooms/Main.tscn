@@ -1,7 +1,8 @@
-[gd_scene load_steps=8 format=3 uid="uid://riftgun_main_greybox"]
+[gd_scene load_steps=9 format=3 uid="uid://riftgun_main_greybox"]
 
 [ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/ui/DebugHUD.tscn" id="2_debug_hud"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/TestDummy.tscn" id="3_test_dummy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(1800, 80)
@@ -24,6 +25,9 @@ size = Vector2(280, 24)
 position = Vector2(180, 720)
 
 [node name="DebugHUD" parent="." instance=ExtResource("2_debug_hud")]
+
+[node name="TestDummy" parent="." instance=ExtResource("3_test_dummy")]
+position = Vector2(900, 792)
 
 [node name="GreyboxRoom" type="Node2D" parent="."]
 
@@ -99,4 +103,4 @@ offset_left = 24.0
 offset_top = 24.0
 offset_right = 980.0
 offset_bottom = 132.0
-text = "v0.0.4 Greybox: A/D or Arrows move, Space/W/Up jump, Shift dash, J or Left Mouse fires Pulse Pistol. Hold S/Down + jump to drop through green one-way platforms."
+text = "v0.0.05 Greybox: Fire at the red test dummy to verify damage and death. A/D move, Space jump, Shift dash, J or Left Mouse fires. Hold S/Down + jump to drop through green platforms."
