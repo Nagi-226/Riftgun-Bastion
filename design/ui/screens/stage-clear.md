@@ -72,7 +72,7 @@ Canvas: 1536 × 864
 
 | Element | Trigger | Keyframes | Duration | Easing | Notes |
 |---|---|---|---:|---|---|
-| Screen reveal | boss death resolves | fade overlay from 100% to 85% | 0.45s | ease-in-out | Let particles linger behind the panel |
+| Screen reveal | boss death resolves | fade overlay from 1.0 to 0.85 opacity | 0.45s | ease-in-out | Let particles linger behind the panel |
 | Title intro | screen start | scale 1.00 → 1.12 → 1.00, alpha 0 → 1 | 0.28s | ease-out | Small overshoot gives impact |
 | Boss defeat line | after title | line strike draws left → right | 0.8s | ease-out | A readable “defeated” gesture |
 | Stats count-up | on reveal | numbers 0 → final value | 0.5s–0.8s | ease-out | Roll values cleanly, no jitter |

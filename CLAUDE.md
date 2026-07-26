@@ -9,7 +9,7 @@
 - Engine: Godot 4.
 - Language: GDScript 2.0.
 - Target canvas: 1536x864.
-- Current stage: Sprint 0 — feasibility and v0.0.1 project skeleton.
+- Current stage: v0.0.4 archived (Pre-Alpha greybox, Gate PASS) — combat core v0.0.05 next. 5-Agent cluster; structure/roadmap per `MASTER-PLAN.md`.
 
 ## Production Phase Status
 
@@ -19,13 +19,13 @@ Tracked against CCGS 7-phase pipeline (Solo review mode until v0.1.0).
 |-------|--------|---------------|
 | Phase 1: Concept | 90% | game-concept.md, art-bible.md |
 | Phase 2: Systems Design | 60% | combat-and-movement.md, vertical-slice-level.md, systems-index.md |
-| Phase 3: Technical Setup | 55% | technical-architecture.md, ADR-001, ADR-002, ui-design-master-plan.md |
-| Phase 4: Pre-Production | 0% | Epics, stories, UX specs, prototype |
+| Phase 3: Technical Setup | 90% | ADR-001/002, technical-architecture.md, v0.0.1–0.0.4 runtime (move/dash/shoot) |
+| Phase 4: Pre-Production | 20% | MASTER-PLAN.md, 5-agent guides, UI specs, greybox prototype |
 | Phase 5: Production | 0% | Sprint iterations |
 | Phase 6: Polish | 0% | Performance, balance, playtesting |
 | Phase 7: Release | 0% | Launch |
 
-Next target: v0.1.0 (Vertical Slice — 3-5 min playable).
+Next target: **v0.0.05 combat core** → 阶段推进至 **v0.1.0 Vertical Slice**（v0.0.05→v0.0.30 路线图见 `MASTER-PLAN.md` §4）。
 
 ## Engine Path
 
@@ -88,13 +88,16 @@ Riftgun Bastion/
 - Unit tests, integration tests, manual smoke tests.
 - Performance profiling and tuning.
 
-### Gemini 3.1 Pro Owns (UI Design — Cursor)
+### Codebuddy Owns (UI/UX Implementation — 原 Gemini 视觉域)
 
-- All UI screen visual design (HUD, menus, overlays, stats, settings).
-- UI layout, color palette, typography, spacing, animation specs.
-- UI asset spec sheets (icons, frames, backgrounds) with exact pixel dimensions.
-- UI design system maintenance (see design/ui/ui-design-master-plan.md).
-- UI consistency across all screens.
+> Gemini 3.1 Pro 已离线。既有 UI 视觉规格（`design/ui/`）保留为事实源；Codebuddy（GLM-5.2 + `godot-ui`）按规格**实装**，不重新定义视觉语言。表现层（命中 FX / 顿帧 / 震屏 / 破防）亦归 Codebuddy。
+
+- UI screen implementation per `design/ui/` specs (HUD, menus, overlays, stats, settings).
+- Godot Control 节点搭建、数据绑定、`theme.tres` 落地。
+- 命中反馈 / 顿帧 / 震屏 / 破防 FX（表现层）。
+- UI consistency across all screens（依既有规格）。
+
+> **完整 5-Agent 分工**（含 Kimi 系统集成、Qoder 敌人/工具）见 `MASTER-PLAN.md` §1。
 
 ### Claude Code Owns (Planning & Production)
 
@@ -104,7 +107,7 @@ Riftgun Bastion/
 - Epic/story breakdown, sprint plans, milestone definitions, risk registers.
 - Design consistency review, gate checks, scope monitoring.
 - Asset specification (prompt templates, QC criteria).
-- Cross-agent coordination (Codex ↔ Gemini handoffs).
+- Cross-agent coordination (5-agent handoffs per `MASTER-PLAN.md` §5).
 
 ### Handoff Protocol
 
@@ -175,7 +178,7 @@ Generated assets land under: `game/assets/_generated/`
 
 ## Version Roadmap
 
-Full plan: see plan file at `C:\Users\FJL03\.claude\plans\reactive-launching-wozniak.md`
+Granular patch plan **v0.0.05 → v0.0.30**（25 迭代 + Major Gate）见 `MASTER-PLAN.md` §4（唯一事实源）。历史全景计划：`C:\Users\FJL03\.claude\plans\reactive-launching-wozniak.md`。下表为里程碑级速览（v0.0.1–v0.0.4 已完成 ✅ Gate PASS）：
 
 | Version | Deliverable | CCGS Phase |
 |---------|------------|------------|
@@ -206,13 +209,12 @@ Full plan: see plan file at `C:\Users\FJL03\.claude\plans\reactive-launching-woz
 
 ## Non-Negotiable QA Gate Rules
 
-Enforced by Claude Code after every Codex version completion.
+5-Agent 集群两层 Gate（详见 `MASTER-PLAN.md` §4「Gate 节奏」）：
 
-- **Minor gate (every Δ patch: v0.0.1→v0.0.2, etc.)**: Feasibility check — runs, ACs pass, no crash, no regression, console clean. 5-15 min.
-- **Major gate (every Δ minor: v0.0.5→v0.1.0, v0.1.0→v0.2.0, etc.)**: Full audit — bugs, code redundancy, coupling, performance, design consistency, cross-agent output. 30-60 min. Fix directive issued for all blockers.
-- Codex self-reports on version completion. Claude Code executes gate before next version unlocks.
-- Full gate protocol and checklists: `production/qa-gates.md`.
-- Gate records stored in: `production/gate-records/`.
+- **自检 Gate（每版本，executor 自跑）**：`godot --headless --path game --quit-after 120` 零错零警告 + AC 自验，记入交接单。不需要架构师出场。
+- **架构师 Gate（阶段边界，Claude Code 出场 6 次）**：v0.0.08 / 12 / 17 / 20 / 23 / 27 — 审 bug / 冗余 / 耦合 / 性能 / 设计一致性 / 跨 Agent 产出，blocker 出 Fix Directive。
+- **Major Gate（1 次）**：v0.0.30 全审计 → 晋升 v0.1.0。
+- Executor 自报版本完成；架构师 Gate PASS 前不跨阶段。Full protocol/checklists: `production/qa-gates.md`；records: `production/gate-records/`。
 
 ## Immediate Production Objective
 

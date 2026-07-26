@@ -61,10 +61,10 @@ Canvas: 1536 × 864
 
 | Element | Trigger | Keyframes | Duration | Easing | Notes |
 |---|---|---|---:|---|---|
-| Screen reveal | elite room clear | fade in overlay to 88% | 0.25s | ease-out | Fast modal entry keeps momentum |
+| Screen reveal | elite room clear | fade in overlay to 0.88 alpha | 0.25s | ease-out | Fast modal entry keeps momentum |
 | Title reveal | screen open | alpha 0 → 1, y +8 px → 0 px | 0.18s | ease-out | Minimal delay before choice appears |
 | Card reveal | on open | cards stagger in from 0.96 scale to 1.0 | 0.2s each | ease-out | Slightly offset delays for polish |
-| Hover/focus | pointer enters card | translateY -8 px, scale 1.00 → 1.03, border glow cyan | 0.15s | ease-out | Feels responsive and premium |
+| Hover/focus | pointer enters card | translateY -8 px, scale 1.00 → 1.03, 4 px cyan glow | 0.15s | ease-out | Feels responsive and premium |
 | Selection flash | card chosen | white flash 0.1s then fade cards | 0.12s | linear/ease-out | Make the choice feel locked in instantly |
 | Countdown tick | each second | label nudges + bar advances | 1.0s per tick | ease-out | Keep urgency visible without stutter |
 | Timeout auto-pick | timer expires | selected card flashes, others fade | 0.18s | ease-in | Automatic decision must feel authoritative |

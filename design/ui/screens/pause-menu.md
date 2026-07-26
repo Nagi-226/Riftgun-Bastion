@@ -41,7 +41,7 @@ Canvas: 1536 × 864
 
 ### Typography
 - Pause title: 28–32 px, bold condensed.
-- Menu items: 18–22 px, medium weight.
+- Menu items: 20 px, medium weight.
 - Secondary hints: 14–16 px, muted.
 
 ### Visual Rules

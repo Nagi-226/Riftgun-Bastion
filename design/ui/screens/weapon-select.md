@@ -45,7 +45,7 @@ Canvas: 1536 × 864
 - Title: 32–40 px, bold condensed.
 - Weapon name: 18–22 px, medium weight.
 - Stat line: 14–16 px, regular.
-- Deploy button: 18–22 px, medium weight.
+- Deploy button: 20 px, medium weight.
 
 ### Visual Rules
 - Keep the screen tactical and compact; it should feel like pre-combat equipment selection, not a shop.

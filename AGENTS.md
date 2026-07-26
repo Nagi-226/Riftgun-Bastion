@@ -1,30 +1,28 @@
 # Riftgun Bastion - Role Boundaries
 
+> **⬆ 集群升级 2026-07-25**：本项目已从 3-Agent 升级为 **5-Agent 集群**。集群结构 / 模型分工 / 系统归属 / 路线图的**唯一事实源为根目录 `MASTER-PLAN.md`**（§1 分工表、§2 系统矩阵、§4 路线图）；本文以下**角色边界原则**（交接协议、越界红线、冲突解决）继续有效，但成员名单以 MASTER-PLAN 为准。**Gemini 已离线**，其 UI 视觉域实装移交 **Codebuddy**（依 `design/ui/` 现有规格 + `godot-ui` 技能，非重新设计视觉语言）。
+
+## Universal Behavior Rules
+
+All agents (Claude Code / Codex / Kimi / Qoder / Codebuddy) must follow `AGENTS十荣十耻通用准则.md` (Ten Honors Ten Shames, v1.1): verify before writing, seek confirmation when ambiguous, reuse existing patterns, test proactively, minimal diffs, root-cause debugging, and the four-question pre-commit self-check. Violating any rule = halt and report.
+
 ## Purpose
 
-Keep Codex, Claude Code, and Gemini work separated so the project does not drift into overlapping edits or conflicting plans.
+Keep the five agents' work separated so the project does not drift into overlapping edits or conflicting plans. Cluster membership and per-agent system ownership: see `MASTER-PLAN.md` §1–§2.
 
-## Three-Agent Architecture
+## Five-Agent Cluster
+
+> 完整分工表见 `MASTER-PLAN.md` §1。下为速览：
 
 ```
-┌─────────────────────────────────────────────────┐
-│                 Claude Code                      │
-│   Planning, design docs, architecture,           │
-│   production management, quality review          │
-└────────┬──────────────────────┬─────────────────┘
-         │                      │
-    ┌────▼──────┐        ┌──────▼─────┐
-    │   Codex   │        │  Gemini    │
-    │   (VS Code│        │  3.1 Pro   │
-    │   + Agent │        │  (Cursor)  │
-    │   Sprite  │        │            │
-    │   Forge)  │        │            │
-    └───────────┘        └────────────┘
-    Gameplay code         UI visual design
-    Asset generation      Layout & color
-    Engine integration    Animation specs
-    Testing & tuning      Asset specs
+Claude Code (Opus 5)   ── 架构师 / 规划 / QA Gate / 跨 Agent 协调
+   ├─ Codex     (GPT5.6-sol，固定)                     首席玩法工程 + 资产（战斗/伤害/架势/处决、Boss、sprite/map 独占）
+   ├─ Kimi Code (kimi-k3，固定)                        系统集成 + 数据/文档（+实现增援）
+   ├─ Qoder     (Qwen3.8max｜可切 DeepSeek v4 / Kimi)  特性/敌人 + 工具（敌人 FSM、房间/门、装配、测试）
+   └─ Codebuddy (GLM-5.2｜可切 DeepSeek v4 / Kimi)     UI/UX 实装 + 表现层（HUD/画面、命中 FX、theme.tres）
 ```
+
+（Gemini 3.1 Pro 已离线；UI 视觉规格 `design/ui/` 保留为事实源，实装移交 Codebuddy。）
 
 ## Codex Track
 
@@ -49,9 +47,9 @@ Codex should **not**:
 | generate2dsprite | `C:\Users\FJL03\.codex\skills\generate2dsprite` | Sprite/animation/FX generation |
 | generate2dmap | `C:\Users\FJL03\.codex\skills\generate2dmap` | Map/parallax/collision generation |
 
-## Gemini 3.1 Pro Track (Cursor)
+## UI/UX Track — Codebuddy 实装（原 Gemini 3.1 Pro 视觉域，Gemini 已离线）
 
-Gemini is the UI design specialist:
+> Gemini 3.1 Pro 已离线。UI **视觉设计规格**（`design/ui/`，14 屏 + 12 支撑文档）作为既有事实源保留；**实装**移交 Codebuddy（GLM-5.2，`godot-ui` 技能），**不重新定义视觉语言**。表现层（命中 FX / 顿帧 / 震屏 / 破防）亦归 Codebuddy。以下条目描述该域职责范围（历史 Gemini 措辞保留作参考）：
 
 - Design all UI screens (HUD, menus, overlays, stats, settings).
 - Define layout, color palette, typography, spacing for every UI element.
@@ -157,5 +155,5 @@ Each completed task must have:
 
 1. Design conflicts: Claude Code (creative-director role) arbitrates against GDDs.
 2. Technical conflicts: Codex validates feasibility; Claude Code updates ADRs.
-3. Visual conflicts: Gemini's design spec is authoritative for UI; art-bible.md for non-UI.
+3. Visual conflicts: `design/ui/` specs are authoritative for UI (implemented by Codebuddy); art-bible.md for non-UI.
 4. Scope conflicts: Claude Code (producer role) enforces milestone boundaries.
