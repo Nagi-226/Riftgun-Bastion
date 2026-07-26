@@ -32,9 +32,9 @@ Decompose the game concept into discrete systems with dependency ordering, prior
 | SYS-010 | Weapon Controller | Gameplay | Vertical Slice | Designed | combat-and-movement.md | SYS-001, SYS-002 |
 | SYS-011 | Projectile System | Gameplay | Vertical Slice | Planned | combat-and-movement.md | SYS-010 |
 | SYS-012 | Health Component | Gameplay | Vertical Slice | **Implemented** | combat-and-movement.md | None |
-| SYS-013 | Posture Component | Gameplay | Vertical Slice | Designed | combat-and-movement.md + entities.yaml `posture_system` | None (设计排序上跟随 012,**代码正交无依赖**) |
-| SYS-014 | Execution System | Gameplay | Vertical Slice | Designed | combat-and-movement.md | SYS-013 |
-| SYS-015 | Melee Interrupt | Gameplay | Vertical Slice | Designed | combat-and-movement.md | SYS-002, SYS-013 |
+| SYS-013 | Posture Component | Gameplay | Vertical Slice | **Implemented** | combat-and-movement.md + entities.yaml `posture_system` | None (设计排序上跟随 012,**代码正交无依赖**) |
+| SYS-014 | Execution System | Gameplay | Vertical Slice | **Implemented** | combat-and-movement.md | SYS-013 |
+| SYS-015 | Melee Interrupt | Gameplay | Vertical Slice | **Implemented** | combat-and-movement.md | SYS-002, SYS-013 |
 
 ### Feature Layer — Enemy, room, pickup systems.
 
@@ -135,11 +135,14 @@ Layer 1 (Foundation): SYS-001, SYS-002, SYS-003, SYS-004, SYS-005
 | v0.0.3 Dash + Platforms | SYS-001 扩展 | 1 | 1 | 1 | `gate-v0.0.4.md` + `v005` 冲刺/下穿回归段 |
 | v0.0.4 Shooting | SYS-003, SYS-010, SYS-011 | 3 | 3 | 3 | `gate-v0.0.4.md`（静态）+ v0.0.05 runtime 补证 |
 | **v0.0.05 Health** | **SYS-012** | 1 | **1** | **1** | `gate-v0.0.05.md`，`v005_health_damage_test.gd` PASS |
-| v0.0.06 Posture | SYS-013 | 1 | 0 | 0 | 契约已定稿：`handoffs/phase-a-v0.0.06-08.md` |
-| v0.0.07 Execution | SYS-014, SYS-015 | 2 | 0 | 0 | 预发交接单 |
-| v0.0.08 Weapon 2 | SYS-010/011 扩展 | — | 0 | 0 | 预发交接单 → **架构师 Gate #1** |
+| **v0.0.06 Posture** | **SYS-013** | 1 | **1** | **1** | `gate-01-phase-a.md`，`v006_posture_break_test.gd` PASS |
+| **v0.0.07 Execution** | **SYS-014, SYS-015** | 2 | **2** | **2** | `gate-01-phase-a.md`，`v007_execution_test.gd` PASS |
+| **v0.0.08 Weapon 2** | **SYS-010/011 扩展** | — | **1** | **1** | `gate-01-phase-a.md`，`v008_scatter_breach_test.gd` PASS → **架构师 Gate #1 PASS** |
 | v0.1.0 Vertical Slice | +SYS-020–SYS-035 | 12 | 0 | 0 | Phase B–H |
 | v1.0.0 Release | +SYS-040–SYS-058 | 0 | 0 | 0 | — |
 
-**Phase A 累计**：SYS-012 已实现验证；SYS-013/014/015 设计完成待实现。
-**未覆盖项**：真人手感 playtest 至今 0 次，已列为 v0.0.08 的 Gate #1 前置强制项。
+**Phase A 累计（2026-07-26 Gate #1 PASS）**：SYS-012 / 013 / 014 / 015 全部实现并验证，
+SYS-010/011 扩展（Scatter Breach + 武器切换）完成。v0.0.4 遗留四项**清零**。
+**真人 playtest**：已做第 1 次（Gate #1 前置项已解除）。样本量 1，建议 v0.0.12 敌人齐备后做第 2 次。
+**下一阶段**：Gate #1 已解锁四轨并行 —— β Qoder SYS-020（v0.0.09）、γ Kimi SYS-005（v0.0.13）、
+α Codex 资产（v0.0.21）、δ Codebuddy SYS-030（v0.0.18，需等 γ 轨 GameState）。

@@ -2,9 +2,13 @@
 
 > 本文件供 Codex 使用。**集群结构 / 分工 / 版本路线图以根目录 `MASTER-PLAN.md` 为唯一事实源**（高于本文与 `AGENTS.md` 的角色段）；项目级角色边界与交接协议以 `AGENTS.md` 为准，生产计划与 QA Gate 以 `CLAUDE.md` 和 `production/` 为准，所有开发行为强制遵守 `AGENTS十荣十耻通用准则.md`（v1.1）。
 >
-> 对齐日期：2026-07-25。本文以仓库中的实际场景、脚本、数据资源和 Gate 记录校正旧文档状态；发现冲突时不得选择性复制结论，必须重新核验并报告。
+> 对齐日期：**2026-07-26**（v0.0.05 交付后由 Claude Code 刷新 §3 / §7.4–7.5 / §8 / §12 / §14.7）。本文以仓库中的实际场景、脚本、数据资源和 Gate 记录校正旧文档状态；发现冲突时不得选择性复制结论，必须重新核验并报告。
 >
-> **⬆ 集群升级 2026-07-25**：本项目已从 3-Agent 升级为 **5-Agent 集群**，结构/分工/路线图以根目录 `MASTER-PLAN.md` 为准（覆盖本文旧「3-Agent / Gemini UI 域」描述）。**你的定位**：模型 GPT5.6-sol（固定）；角色 = **首席玩法工程 + 资产**（核心运行时战斗/伤害/架势/处决、Boss、`generate2dsprite`/`generate2dmap` 独占）；路线图主责 v0.0.05–08 / 21–23 / 26–27，**下一步 v0.0.05**（清 v0.0.4 Gate 遗留四项）。
+> **⬆ 集群升级 2026-07-25**：本项目已从 3-Agent 升级为 **5-Agent 集群**，结构/分工/路线图以根目录 `MASTER-PLAN.md` 为准（覆盖本文旧「3-Agent / Gemini UI 域」描述）。**你的定位**：模型 GPT5.6-sol（固定）；角色 = **首席玩法工程 + 资产**（核心运行时战斗/伤害/架势/处决、Boss、`generate2dsprite`/`generate2dmap` 独占）；路线图主责 v0.0.05–08 / 21–23 / 26–27。
+>
+> **⚠️ 2026-07-26 措辞修正（重要，覆盖旧文）**：本文此前在 §7.4 / §12 / §14.7 三处写有「等 Claude Code Gate PASS 才解锁下一版本」，那是 **3-Agent 期的旧节奏**，与 MASTER-PLAN §4 的两层 Gate 冲突，已全部改写。现行规则见 **§7.5**：**自检 Gate PASS 即解锁下一版本**，架构师只在 **v0.0.08 / 12 / 17 / 20 / 23 / 27** 出场。
+>
+> **当前状态**：v0.0.05 ✅ 自检 Gate PASS（`7271b9c`）→ **下一步 v0.0.06 PostureComponent**，派单见 `production/handoffs/phase-a-v0.0.06-08.md`。
 
 ## 1. Codex 的项目角色
 
@@ -49,42 +53,55 @@ Codex 是本项目的**首席玩法工程 + 资产负责人**（MASTER-PLAN §1�
 
 ## 3. 当前真实起点（2026-07-25）
 
-### 已确认基线
+### 已确认基线（2026-07-26 更新）
 
-- **当前可归档版本**：v0.0.4，Pre-Alpha。
-- **QA 状态**：`production/gate-records/gate-v0.0.4.md` 结论为 PASS，已放行 v0.0.5。
-- **重要限制**：该 Gate 是静态分析，记录明确写有“no Godot runtime”；继续实现前必须补一次当前环境的运行验证。
+- **当前可归档版本**：**v0.0.05**，Pre-Alpha。commit `7271b9c`。
+- **QA 状态**：`production/gate-records/gate-v0.0.05.md` 结论为 **PASS（自检层）**。
+- **runtime 证据缺口已清除**：`gate-v0.0.4.md` 的「no Godot runtime」限制**不再适用**。
+  v0.0.05 已在 Godot `4.6.2.stable.official.71f334935` 实跑 `--import` 与 `--quit-after 120`，
+  两者 exit 0、零 ERROR / WARNING，并有通过的端到端测试。
 - **已完成链路**：
   - v0.0.1：Godot 工程骨架、GDD / ADR / 系统索引。
   - v0.0.2：跑、跳、二段跳、coyote time、jump buffer。
   - v0.0.3：冲刺、短暂无敌窗口、下穿单向平台。
   - v0.0.4：WeaponController、Projectile、Pulse Pistol、临时弹药 HUD。
-- **工程体量**：6 个 `.gd` 脚本（329 行）、4 个 `.tscn` 场景、2 个 `.tres` 数据资源；当前仍是纯灰盒。
-- **尚未实现**：HealthComponent、PostureComponent、break state、execution、Scatter Breach、敌人 AI、房间系统、生产级 UI、正式美术和完整 Run 流程。
+  - v0.0.05：HealthData / HealthComponent、弹道→伤害接线、物理层 1–6 命名与防自伤、
+    TestDummy 灰盒假人、首个端到端测试 `game/tests/v005_health_damage_test.gd`。
+- **工程体量**：9 个玩法 `.gd`（398 行）+ 1 个测试 `.gd`（159 行）、5 个 `.tscn`、3 个 `.tres`；仍是纯灰盒。
+- **尚未实现**：PostureComponent、break state、execution、近战打断、Scatter Breach、武器切换、
+  敌人 AI、房间系统、生产级 UI、正式美术和完整 Run 流程。
+- **累计 0 次真人手感 playtest** —— 已列为 v0.0.08 的架构师 Gate #1 强制前置。
 
-### 下一项实现：v0.0.05（⚠️ 粒度已拆细）
+### 下一项实现：v0.0.06（⚠️ 粒度已拆细）
 
 **旧 v0.0.5「一版做完 Health + Posture + Execution + Scatter Breach」的表述已作废。** MASTER-PLAN §4 把战斗核心拆为 Phase A 四个小版本，Codex 逐版串行交付、逐版自检 Gate：
 
-| 版本 | 交付 | SYS | 依赖 | 验收一句话 |
+| 版本 | 交付 | SYS | 状态 | 验收一句话 |
 |---|---|---|---|---|
-| **v0.0.05** | HealthComponent + 弹道→伤害接线 + 碰撞层防自伤 | 012 | — | 弹道命中敌人扣血、玩家不自伤 |
-| v0.0.06 | PostureComponent：积累 / 破防 / 恢复超时 + 破防可视钩子 | 013 | 05 | 架势清零进入破防态、可被下游读取 |
-| v0.0.07 | Execution + 近战打断 + 奖励闭环；冲刺无敌接入受伤判定 | 014 / 015 | 06 | 破防敌人可处决、给弹药 / 护盾奖励 |
-| v0.0.08 | Scatter Breach 霰弹 + 武器切换 + 类型化引用清理 + `reload_to_full` 接线 | 011 | 05 | 两武器节奏不同、字符串访问已消除 → **架构师 Gate #1** |
+| ~~v0.0.05~~ | HealthComponent + 弹道→伤害接线 + 碰撞层防自伤 | 012 | ✅ 自检 PASS `7271b9c` | 弹道命中敌人扣血、玩家不自伤 |
+| **v0.0.06** | PostureComponent：递减 / 破防 / 部分回复 / regen | 013 | ⬅ **当前** | 架势清零进入破防态、可被下游读取 |
+| v0.0.07 | Execution + 近战打断 + 弹药奖励；冲刺无敌接入受伤判定 | 014 / 015 | 预发 | 破防敌人可处决、给弹药奖励 |
+| v0.0.08 | Scatter Breach 霰弹 + 武器切换 + 类型化引用清理 + `reload_to_full` 接线 | 011 | 预发 | 两武器节奏不同、字符串访问已消除 → **架构师 Gate #1** |
 
-v0.0.05 是**已获 Gate 放行但代码尚未开始落地**的下一版本，不得表述为已完成或已有部分实现；**不得把 06/07/08 的内容提前塞进 05**（十荣十耻 ①Kitchen Sink）。
+**派单事实源**：`production/handoffs/phase-a-v0.0.06-08.md`（三版同批下发；v0.0.06 已定稿含完整接口契约，07 / 08 为预发，动工前用当版实际代码复核前提）。
+
+**不得把 07 / 08 的内容提前塞进 06**（十荣十耻 ①Kitchen Sink）。v0.0.07 的奖励**只做弹药**——本项目无护盾系统，不得自行发明。
 
 v0.0.4 Gate 遗留四项**按版本分派，不再要求一版清完**：
 
-| # | 遗留项 | 归属版本 |
-|---|---|---|
-| ① | 弹道命中后实际调用伤害接口 | **v0.0.05** |
-| ② | 通过碰撞层或明确的发射者过滤防止玩家弹道自伤 | **v0.0.05** |
-| ③ | `player.get("facing_direction")` 与 DebugHUD 字符串属性访问 → 经影响分析的类型化引用 | v0.0.08 |
-| ④ | `reload_to_full()` 建立真实调用路径（或明确延期，禁止为“清理”擅删） | v0.0.08 |
+| # | 遗留项 | 归属版本 | 状态 |
+|---|---|---|---|
+| ① | 弹道命中后实际调用伤害接口 | v0.0.05 | ✅ 已清 |
+| ② | 通过碰撞层或明确的发射者过滤防止玩家弹道自伤 | v0.0.05 | ✅ 已清 |
+| ③ | 字符串掩盖依赖 → 经影响分析的类型化引用 | v0.0.08 | 待清，**范围已扩写** |
+| ④ | `reload_to_full()` 建立真实调用路径（或明确延期，禁止为“清理”擅删） | v0.0.08 | 待清 |
 
-**每版第一步（强制）**：先补 `godot --headless --path game --import` + `--quit-after 120` runtime 冒烟，补上 `gate-v0.0.4.md` 的 runtime 证据缺口，控制台零错零警告后才写代码。
+> **遗留③ 范围扩写（gate-v0.0.05 新增登记）**：除 `player.get("facing_direction")` 与 DebugHUD 的字符串属性访问外，
+> 还包含 `projectile.gd` 的 `body.get_node_or_null(^"HealthComponent")` 这类**按节点名字符串找组件**。
+> v0.0.06 加 `PostureComponent` 后此耦合点变 2 处 —— **本版按既有模式照做即可，不要顺手重构**（§8 谨慎重构），统一排 v0.0.08 清理。
+
+**每版第一步（强制）**：先跑 `godot --headless --path game --import` + `--quit-after 120`，控制台零错零警告后才写代码。
+这不再是为了补 `gate-v0.0.4.md` 的 runtime 缺口（v0.0.05 已清除），而是为了**证明基线干净、把后续错误归因于本版改动**。
 
 ### 下一里程碑：v0.1.0 Vertical Slice
 
@@ -187,7 +204,20 @@ Claude Code → Codex 的实现任务至少应包含：
 - 跑针对性验证，再跑 Godot 导入与无头冒烟。
 - 阅读完整 diff，确认无用户原有改动被覆盖。
 - 分开报告 Gameplay Track 与 Temporary UI Track。
-- 自报版本完成后等待 Claude Code QA Gate；Gate PASS 前不自动推进下一版本。
+- 按 §7.5 两层 Gate 判断能否推进下一版本。
+
+### 7.5 两层 Gate（MASTER-PLAN §4 — 覆盖旧 3-Agent 期「每版都等 Claude Gate」的表述）
+
+| 层 | 谁跑 | 何时 | 通过意味着 |
+|---|---|---|---|
+| **自检 Gate** | **Codex 自己** | **每个版本** | `--import` + `--quit-after 120` 零错零警告 + 该版 AC 自验通过 + 交接单已写 → **直接解锁下一版本，不等架构师** |
+| **架构师 Gate** | Claude Code | 仅阶段边界：**v0.0.08 / 12 / 17 / 20 / 23 / 27** | 全面审计（bug / 冗余 / 耦合 / 性能 / 设计一致性 / 跨 Agent 产出）；有 blocker 则出 Fix Directive |
+| **Major Gate** | Claude Code | v0.0.30 | 全审计 → 晋升 v0.1.0 |
+
+- **自检 Gate PASS = 版本完成 = 下一版本解锁。** 不要停在这里等架构师，那会空转。
+- **只在阶段边界版本停下**：交付完 v0.0.08 / 12 / 17 / 20 / 23 / 27 后**停止推进**，提交交接单并请求架构师 Gate。
+- 交接单里仍写 `Gate Request`，但对非边界版本它的含义是**知会**（记入 Gate 记录），不是**阻塞等待放行**。
+- 遇到 blocker、发现规划冲突、或需要改公共接口 / 玩法规则 / 范围 —— **随时可越级叫停并上报**，不受本节限制。
 
 ## 8. 验证命令与当前环境事实
 
@@ -207,12 +237,20 @@ godot --headless --path game --quit-after 120
 & 'C:\Users\FJL03\AppData\Local\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.6.2-stable_win64_console.exe' --headless --path game --quit-after 120
 ```
 
-当前对齐事实：
+当前对齐事实（2026-07-26 更新）：
 
-- 文档路径下的 Godot console 文件存在。
-- 当前受限 Agent PowerShell 会话中 `godot` alias 不可用。
-- 本次对齐未能完成新的运行冒烟，因此不得把当前工程写成“运行验证已通过”；下一次代码实施应先补此项。
-- v0.0.4 Gate PASS 仍有效，但其证据范围仅为静态分析。
+- 文档路径下的 Godot console 文件存在，实测版本 `4.6.2.stable.official.71f334935`。
+- 受限 Agent PowerShell 会话中 `godot` alias 可能不可用，回退到上面的完整路径调用。
+- **v0.0.05 已完成真实运行验证**：`--import` 与 `--quit-after 120` 均 exit 0、零 ERROR / WARNING，
+  端到端测试 `game/tests/v005_health_damage_test.gd` PASS。因此当前工程**可以**写成「运行验证已通过」。
+- `gate-v0.0.4.md` 的 PASS 证据范围仅为静态分析，但其覆盖的系统已由 v0.0.05 的 runtime 冒烟与回归测试补证。
+- **仍然欠缺的是真人手感 playtest（累计 0 次）** —— 自动化测试跑通 ≠ 手感成立，这两者不可互相替代。
+
+无头测试的跑法（沿用 v0.0.05 的形状，`SceneTree` 脚本 + 真实 physics frame，非 mock）：
+
+```powershell
+& '<godot_console.exe>' --headless --path game --script res://tests/v006_posture_break_test.gd
+```
 
 涉及输入、动画、手感、碰撞或完整流程的功能不能只靠无头启动证明，必须附手动验证步骤和观察结果。
 
@@ -288,7 +326,12 @@ E:\Github Project\Nagi_Games\Game materials\Riftgun Bastion\
 - Evidence ready for Claude Code:
 ```
 
-不把“代码已写完”等同于“版本完成”；只有验收证据齐全并完成自报，才进入 Claude Code Gate，只有 Gate PASS 才解锁下一版本。
+不把“代码已写完”等同于“版本完成”：只有 **AC 自验通过 + runtime 冒烟零错零警告 + 交接单齐全**，才算该版完成。
+
+完成后按 §7.5 判断去向：
+
+- **非阶段边界版本**（如 v0.0.06 / 07）→ 自检 Gate PASS **即解锁下一版本，直接开工**，交接单作知会。
+- **阶段边界版本**（v0.0.08 / 12 / 17 / 20 / 23 / 27）→ **停止推进**，请求架构师 Gate，等 PASS 再跨阶段。
 
 ## 13. 关键文档速查
 
@@ -297,8 +340,10 @@ E:\Github Project\Nagi_Games\Game materials\Riftgun Bastion\
 | **集群结构 / 分工 / v0.0.05–30 路线图 / Gate 节奏** | **`MASTER-PLAN.md`（唯一事实源）** |
 | Agent 角色边界与交接 | `AGENTS.md` |
 | 强制行为准则 | `AGENTS十荣十耻通用准则.md` |
-| 生产管线、QA Gate 协议 | `MASTER-PLAN.md` §4、`CLAUDE.md`、`production/qa-gates.md` |
-| 当前 Gate 结论 | `production/gate-records/` |
+| 生产管线、QA Gate 协议 | `MASTER-PLAN.md` §4、本文 §7.5、`CLAUDE.md`、`production/qa-gates.md` |
+| 当前 Gate 结论 | `production/gate-records/`（最新：`gate-v0.0.05.md`） |
+| **当前派单（v0.0.06–08）** | **`production/handoffs/phase-a-v0.0.06-08.md`** |
+| Posture / 破防规则裁定 | `design/registry/entities.yaml` → `posture_system` 段（2026-07-26 已裁定） |
 | 游戏概念与范围 | `design/gdd/game-concept.md` |
 | 战斗、移动与敌人规格 | `design/gdd/combat-and-movement.md` |
 | 垂直切片房间 | `design/gdd/vertical-slice-level.md` |
@@ -480,7 +525,7 @@ GPT-5.6-sol 更适合目标导向、成功标准明确、重复规则较少的�
 
 ## Handoff
 - Report implemented files, deviations, exact test results, known issues.
-- Do not self-advance to the next version; request Claude QA Gate.
+- 自检 Gate PASS 后：非边界版本直接推进下一版；边界版本（08/12/17/20/23/27）停下请求架构师 Gate。
 ```
 
 不要在同一派单中重复多遍相同规则。真正不可违反的权限、架构和验收约束保留一次即可；其余让 Codex 根据仓库证据选择最短可靠路径。

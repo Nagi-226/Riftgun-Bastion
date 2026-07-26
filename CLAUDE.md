@@ -9,7 +9,7 @@
 - Engine: Godot 4.
 - Language: GDScript 2.0.
 - Target canvas: 1536x864.
-- Current stage: v0.0.4 archived (Pre-Alpha greybox, Gate PASS) — combat core v0.0.05 next. 5-Agent cluster; structure/roadmap per `MASTER-PLAN.md`.
+- Current stage: **v0.0.08 archived — Phase A complete, 架构师 Gate #1 PASS** (2026-07-26, `production/gate-records/gate-01-phase-a.md`). Combat core done: Health / Posture / Execution / Melee / 2 weapons; v0.0.4 遗留四项清零。Next: **Gate #1 已解锁四轨并行**（β Qoder v0.0.09 敌人 / γ Kimi v0.0.13 GameState / α Codex v0.0.21 资产 / δ Codebuddy v0.0.18 HUD）。5-Agent cluster; structure/roadmap per `MASTER-PLAN.md`.
 
 ## Production Phase Status
 
@@ -19,13 +19,13 @@ Tracked against CCGS 7-phase pipeline (Solo review mode until v0.1.0).
 |-------|--------|---------------|
 | Phase 1: Concept | 90% | game-concept.md, art-bible.md |
 | Phase 2: Systems Design | 60% | combat-and-movement.md, vertical-slice-level.md, systems-index.md |
-| Phase 3: Technical Setup | 90% | ADR-001/002, technical-architecture.md, v0.0.1–0.0.4 runtime (move/dash/shoot) |
-| Phase 4: Pre-Production | 20% | MASTER-PLAN.md, 5-agent guides, UI specs, greybox prototype |
+| Phase 3: Technical Setup | **100%** | ADR-001/002, technical-architecture.md, v0.0.1–0.0.08 runtime (move/dash/shoot/damage/posture/execution/2 weapons), 4 端到端测试全绿 |
+| Phase 4: Pre-Production | **35%** | MASTER-PLAN.md, 5-agent guides, UI specs, greybox 战斗闭环 + Gate #1 PASS |
 | Phase 5: Production | 0% | Sprint iterations |
 | Phase 6: Polish | 0% | Performance, balance, playtesting |
 | Phase 7: Release | 0% | Launch |
 
-Next target: **v0.0.05 combat core** → 阶段推进至 **v0.1.0 Vertical Slice**（v0.0.05→v0.0.30 路线图见 `MASTER-PLAN.md` §4）。
+Next target: **Phase B–E 四轨并行**（Gate #1 已解锁）→ 阶段推进至 **v0.1.0 Vertical Slice**（v0.0.09→v0.0.30 路线图见 `MASTER-PLAN.md` §4）。下次架构师出场：**v0.0.12 Gate #2**。
 
 ## Engine Path
 
@@ -218,8 +218,11 @@ Granular patch plan **v0.0.05 → v0.0.30**（25 迭代 + Major Gate）见 `MAST
 
 ## Immediate Production Objective
 
-Complete v0.0.1 project skeleton, then hand off to Codex for:
-1. Godot 4 project creation and folder scaffolding.
-2. Greybox PlayerController implementation (v0.0.2-v0.0.3).
-3. Shooting + combat systems (v0.0.4-v0.0.5).
-4. Full vertical slice assembly (v0.1.0).
+Phase A 已完成（v0.0.05–08 战斗核心，Gate #1 PASS 2026-07-26）。当前目标是**开四轨并行**：
+
+1. **β Qoder** — v0.0.09 EnemyBrain FSM → 10/11/12 三类敌人 → **v0.0.12 Gate #2**（含 dash iframe 数值复审）。
+2. **γ Kimi** — v0.0.13 GameState → 16 拾取 → 17 精英房升级。**顺带回填 `entities.yaml` 全表**（Gate #1 观察项 #1）。
+3. **α Codex** — v0.0.21–23 资产批次（Sprite Forge 独占）→ 26/27 Spore Warden Boss。
+4. **δ Codebuddy** — v0.0.18 生产 HUD（**需等 γ 轨 v0.0.13 GameState 落地**）→ 19/20 → 28 手感 FX。
+
+各轨 worktree 开发，按版本号在 Gate 合入主干。未清待办见 `gate-01-phase-a.md` §7。
